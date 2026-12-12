@@ -1,0 +1,19 @@
+{
+  "name": "unitree-go2-mujoco-sim",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 5173",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 4173"
+  },
+  "dependencies": {
+    "@mujoco/mujoco": "^3.13.0",
+    "onnxruntime-web": "^1.21.0",
+    "three": "^0.175.0"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0"
+  }
+}

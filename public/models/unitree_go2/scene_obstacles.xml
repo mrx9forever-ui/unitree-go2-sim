@@ -1,0 +1,34 @@
+<mujoco model="go2 obstacles scene">
+  <include file="go2.xml"/>
+
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0 0 0"/>
+    <rgba haze="0.15 0.25 0.35 1"/>
+    <global azimuth="-130" elevation="-20"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072"/>
+    <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3"
+      markrgb="0.8 0.8 0.8" width="300" height="300"/>
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2"/>
+    <material name="ramp_mat" rgba="0.18 0.48 0.62 1"/>
+    <material name="step_mat" rgba="0.24 0.32 0.42 1"/>
+    <material name="bump_mat" rgba="0.72 0.44 0.18 1"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0 0 2.0" dir="0 0 -1" directional="true"/>
+    <geom name="floor" size="0 0 0.05" type="plane" material="groundplane"/>
+
+    <!-- Gentle ramp ahead of spawn (+X) -->
+    <geom name="ramp_up" type="box" pos="1.75 0 0.045" euler="0 -0.14 0" size="0.65 0.65 0.025" material="ramp_mat" friction="0.9 0.02 0.01"/>
+    <geom name="platform_top" type="box" pos="2.75 0 0.11" size="0.45 0.65 0.025" material="step_mat" friction="0.9 0.02 0.01"/>
+    <geom name="ramp_down" type="box" pos="3.75 0 0.045" euler="0 0.14 0" size="0.65 0.65 0.025" material="ramp_mat" friction="0.9 0.02 0.01"/>
+
+    <!-- Low speedbumps to the left (+Y) -->
+    <geom name="bump_1" type="box" pos="0.35 1.35 0.018" size="0.55 0.06 0.018" material="bump_mat" friction="0.85 0.02 0.01"/>
+    <geom name="bump_2" type="box" pos="0.35 1.75 0.024" size="0.55 0.06 0.024" material="bump_mat" friction="0.85 0.02 0.01"/>
+    <geom name="bump_3" type="box" pos="0.35 2.15 0.030" size="0.55 0.06 0.030" material="bump_mat" friction="0.85 0.02 0.01"/>
+  </worldbody>
+</mujoco>
